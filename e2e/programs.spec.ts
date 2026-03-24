@@ -23,6 +23,22 @@ test.describe("Programs Page (Public API)", () => {
     expect(data.programs).toBeDefined();
   });
 
+  test("programs API supports country filter", async ({ request }) => {
+    const response = await request.get("/api/programs?country=United+States");
+    expect(response.status()).toBe(200);
+    const data = await response.json();
+    expect(data.programs).toBeDefined();
+    expect(Array.isArray(data.programs)).toBe(true);
+  });
+
+  test("programs API supports maxTuition filter", async ({ request }) => {
+    const response = await request.get("/api/programs?maxTuition=50000");
+    expect(response.status()).toBe(200);
+    const data = await response.json();
+    expect(data.programs).toBeDefined();
+    expect(Array.isArray(data.programs)).toBe(true);
+  });
+
   test("programs page redirects unauthenticated users", async ({ page }) => {
     await page.goto("/programs");
     await expect(page).toHaveURL(/login/, { timeout: 5000 });
@@ -60,9 +76,9 @@ test.describe("Scholarships API", () => {
     expect(response.status()).toBe(200);
     const data = await response.json();
     expect(data.scholarships).toBeDefined();
-    // All returned scholarships should be eligible (GPA >= minGPA)
+    // All returned scholarships should be eligible (GPA >= minGPA, defaulting to 0 if unset)
     for (const s of data.scholarships) {
-      expect(profile.gpa).toBeGreaterThanOrEqual(s.eligibility.minGPA);
+      expect(profile.gpa).toBeGreaterThanOrEqual(s.eligibility?.minGPA ?? 0);
     }
   });
 });

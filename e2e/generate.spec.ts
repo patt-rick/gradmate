@@ -28,3 +28,10 @@ test.describe("User API", () => {
     expect(response.status()).toBe(401);
   });
 });
+
+test.describe("Notifications API", () => {
+  test("notifications endpoint requires authentication", async ({ request }) => {
+    const response = await request.post("/api/notifications");
+    expect(response.status()).toBe(401);
+  });
+});

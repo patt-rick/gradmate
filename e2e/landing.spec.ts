@@ -11,10 +11,10 @@ test.describe("Landing Page", () => {
 
   test("displays feature cards", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText("Program Discovery")).toBeVisible();
-    await expect(page.getByText("Scholarship Matching")).toBeVisible();
-    await expect(page.getByText("AI Application Materials")).toBeVisible();
-    await expect(page.getByText("Deadline Reminders")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Program Discovery" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Scholarship Matching" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "AI Application Materials" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Deadline Reminders" })).toBeVisible();
   });
 
   test("navigation links work", async ({ page }) => {

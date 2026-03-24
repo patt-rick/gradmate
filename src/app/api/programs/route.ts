@@ -34,8 +34,10 @@ export async function GET(request: NextRequest) {
     }
 
     if (maxTuition) {
-      const max = parseInt(maxTuition);
-      programs = programs.filter((p) => p.tuition <= max);
+      const max = parseInt(maxTuition, 10);
+      if (!isNaN(max) && max > 0) {
+        programs = programs.filter((p) => p.tuition <= max);
+      }
     }
 
     if (degreeType) {

@@ -34,13 +34,22 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Server-side eligibility matching
+    // Server-side eligibility matching — validate shape before use
     if (matchProfile) {
       try {
-        const profile: UserProfile = JSON.parse(matchProfile);
-        scholarships = scholarships.filter((s) =>
-          isEligibleForScholarship(profile, s)
-        );
+        const parsed: unknown = JSON.parse(matchProfile);
+        if (
+          typeof parsed === "object" &&
+          parsed !== null &&
+          typeof (parsed as Record<string, unknown>).gpa === "number" &&
+          typeof (parsed as Record<string, unknown>).citizenship === "string" &&
+          typeof (parsed as Record<string, unknown>).fieldOfStudy === "string"
+        ) {
+          const profile = parsed as UserProfile;
+          scholarships = scholarships.filter((s) =>
+            isEligibleForScholarship(profile, s)
+          );
+        }
       } catch {
         // Invalid profile JSON, skip matching
       }

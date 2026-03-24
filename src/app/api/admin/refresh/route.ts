@@ -4,9 +4,9 @@ import { SEED_PROGRAMS, SEED_SCHOLARSHIPS } from "@/lib/seed/data";
 
 export async function POST(request: NextRequest) {
   try {
-    // Basic admin auth check via secret header
+    // Require ADMIN_SECRET to be set and match — fail closed if unconfigured
     const adminSecret = request.headers.get("X-Admin-Secret");
-    if (adminSecret !== process.env.ADMIN_SECRET && process.env.ADMIN_SECRET) {
+    if (!process.env.ADMIN_SECRET || adminSecret !== process.env.ADMIN_SECRET) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

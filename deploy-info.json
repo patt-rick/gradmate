@@ -1,4 +1,6 @@
 {
+  "githubRepo": "https://github.com/patt-rick/gradmate",
   "deployUrl": "https://gradmate-s5r2ggkjeq-uc.a.run.app",
-  "githubRepo": null
+  "smokeTestStatus": "PASSING",
+  "builtAt": "2026-03-24T00:00:00.000Z"
 }
