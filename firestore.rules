@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can only read/write their own documents
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Programs are publicly readable, write restricted to service account (server-side only)
+    match /programs/{programId} {
+      allow read: if true;
+      allow write: if false; // Server-side only via admin SDK
+    }
+
+    // Scholarships are publicly readable, write restricted to service account
+    match /scholarships/{scholarshipId} {
+      allow read: if true;
+      allow write: if false; // Server-side only via admin SDK
+    }
+  }
+}

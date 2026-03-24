@@ -1,0 +1,52 @@
+{
+  "assumptions": [
+    {
+      "category": "infra",
+      "detail": "analysis.json was not present in the workspace; stack decisions were derived from CLAUDE.md which already specified Next.js App Router, Cloud Run, Firebase Firestore, Firebase Auth, Tailwind CSS + shadcn/ui, Claude API, and SendGrid."
+    },
+    {
+      "category": "feature",
+      "detail": "Web scraping for program data is replaced with static seed data of 10 realistic graduate programs seeded into Firestore via scripts/seed.mjs. The /api/admin/refresh endpoint allows manual re-seeding."
+    },
+    {
+      "category": "feature",
+      "detail": "Push notifications are not implemented. Email-only reminders via SendGrid are provided through the /api/notifications endpoint which sends reminders at 30, 14, 7, and 1 day before deadlines."
+    },
+    {
+      "category": "infra",
+      "detail": "Cloud Scheduler for weekly data updates is not available. Manual trigger via POST /api/admin/refresh is the fallback, protected by X-Admin-Secret header."
+    },
+    {
+      "category": "feature",
+      "detail": "PWA/service worker is skipped. The app is fully responsive at 375px mobile width instead."
+    },
+    {
+      "category": "feature",
+      "detail": "LinkedIn OAuth import is skipped as a future enhancement. Users manually enter their academic profile in the Profile Setup page."
+    },
+    {
+      "category": "feature",
+      "detail": "Social OAuth (Google, GitHub) is skipped. Only Firebase Auth email+password is implemented."
+    },
+    {
+      "category": "stack",
+      "detail": "The shadcn/ui version installed uses @base-ui/react instead of @radix-ui/react. The DropdownMenu does not support asChild prop, so navigation from dropdown items uses onClick with router.push() instead."
+    },
+    {
+      "category": "feature",
+      "detail": "The scholarship eligibility matching runs server-side in /api/scholarships via the matchProfile query parameter with the user profile JSON. Client never computes eligibility."
+    },
+    {
+      "category": "feature",
+      "detail": "Account deletion on the Profile page shows a contact email message instead of direct deletion (to prevent accidental deletion). The DELETE /api/user endpoint is implemented for programmatic use."
+    },
+    {
+      "category": "infra",
+      "detail": "Firestore security rules prevent client-side writes to programs and scholarships collections. All data modification goes through the Admin SDK in API routes."
+    },
+    {
+      "category": "feature",
+      "detail": "GDPR data export is implemented via GET /api/user/export which returns all user data as a downloadable JSON file."
+    }
+  ]
+}
